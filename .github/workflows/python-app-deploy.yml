@@ -41,7 +41,7 @@ jobs:
         context: .
         file: ./Dockerfile
         push: true
-        tags: matheusluciano99/connections-ci:${{ github.sha }}
+        tags: matheusluciano99/transacoes-ci:${{ github.sha }}
 
     - name: executing remote ssh commands using password
       uses: appleboy/ssh-action@master
@@ -51,6 +51,6 @@ jobs:
         key: ${{ secrets.KEY_TEST }}
         port: 22
         script: |
-          docker stop users
-          docker rm --force users
-          docker run  -d --name users --network=rede -e POSTGRES_URL=${{ secrets.POSTGRES_URL }} -e POSTGRES_USER=${{ secrets.POSTGRES_USER }} -e POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }} -p 80:5000 matheusluciano99/connections-ci:${{ github.sha }}
+          docker stop transacoes
+          docker rm --force transacoes
+          docker run  -d --name transacoes --network=rede -e POSTGRES_URL=${{ secrets.POSTGRES_URL }} -e POSTGRES_USER=${{ secrets.POSTGRES_USER }} -e POSTGRES_PASSWORD=${{ secrets.POSTGRES_PASSWORD }} -p 80:5000 matheusluciano99/transacoes-ci:${{ github.sha }}
