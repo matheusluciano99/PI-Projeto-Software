@@ -11,7 +11,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = f"postgresql://appuser:apppass@{postgres
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
-
+ 
 @app.route("/transacao", methods=["POST"])
 def create_transacao():
     user_id = request.headers.get("X-User-ID")
