@@ -7,7 +7,7 @@ from models import Transacao
 
 app = Flask(__name__)
 postgres_host = os.environ.get("POSTGRES_HOST", "localhost")
-app.config["SQLALCHEMY_DATABASE_URI"] = f"postgresql://appuser:apppass@{postgres_host}:5432/users"
+app.config["SQLALCHEMY_DATABASE_URI"] = f"postgresql://appuser:apppass@{postgres_host}:5432/transacoes"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
@@ -17,7 +17,7 @@ def create_transacao():
     user_id = request.headers.get("X-User-ID")
 
     response = requests.get(f"http://18.228.48.67/users/{user_id}")
-    if response.status_code != 200:
+    if response.status_code != 201:
         return jsonify({"error": "Usuário não encontrado"}), 404
     
     data = request.json
