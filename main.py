@@ -14,7 +14,7 @@ db.init_app(app)
  
 @app.route("/transacao", methods=["POST"])
 def create_transacao():
-    user_id = request.headers.get("X-User-ID")
+    user_id = request.headers.get("User-ID")
 
     response = requests.get(f"http://18.228.48.67/users/{user_id}")
     if response.status_code != 201:
